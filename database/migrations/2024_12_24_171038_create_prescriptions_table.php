@@ -27,7 +27,7 @@ return new class extends Migration
             $table->string('status')->default('pending'); // e
             $table->foreign('patient_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('doctor_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('appointment_id')->references('id')->on('patient_appointments')->onDelete('cascade');
+            // The appointment_id foreign key is added in 2025_01_03_105801, once patient_appointments exists.
             $table->timestamps(); 
         });
     }
