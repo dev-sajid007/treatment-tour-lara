@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Face",
+    "logo": "images/specialities/1738126853_face.png"
+  },
+  {
+    "id": 2,
+    "name": "Eye",
+    "logo": "images/specialities/1738126878_eye.png"
+  },
+  {
+    "id": 3,
+    "name": "Sex",
+    "logo": "images/specialities/1738126905_sex.png"
+  },
+  {
+    "id": 4,
+    "name": "Hair",
+    "logo": "images/specialities/1738126924_hair-follicle.png"
+  },
+  {
+    "id": 5,
+    "name": "Heart",
+    "logo": "images/specialities/1738126951_heart.png"
+  },
+  {
+    "id": 6,
+    "name": "Nose",
+    "logo": "images/specialities/1738126967_nose.png"
+  },
+  {
+    "id": 7,
+    "name": "Ear",
+    "logo": "images/specialities/1738127019_ear.png"
+  }
+]

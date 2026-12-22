@@ -33,7 +33,7 @@ class UserSeeder extends Seeder
             $user = User::create([
                 'name' => $userData['name'],
                 'email' => $userData['email'],
-                'password' => Hash::make($userData['12345678']),
+                'password' => Hash::make($userData['password']),
             ]);
 
             // Assign the specified role
