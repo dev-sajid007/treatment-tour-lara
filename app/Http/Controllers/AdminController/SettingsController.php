@@ -99,4 +99,24 @@ class SettingsController extends Controller
         return redirect()->route('settings')->with('success', 'Menu Access settings updated successfully.');
     }
 
+    public function updateEmailVerification(Request $request)
+    {
+        abort_unless($request->user()->hasAnyRole(['superadmin', 'admin']), 403);
+
+        $request->validate(['email_verification_enabled' => 'required|boolean']);
+        $enabled = $request->boolean('email_verification_enabled');
+
+        Setting::firstOrCreate([])->update(['email_verification_enabled' => $enabled]);
+
+        // Keep the admin who turns it on from being locked out of their own dashboard.
+        if ($enabled && ! $request->user()->hasVerifiedEmail()) {
+            $request->user()->markEmailAsVerified();
+        }
+
+        return redirect()->route('settings')->with(
+            'success',
+            $enabled ? 'Email verification turned on.' : 'Email verification turned off.'
+        );
+    }
+
 }

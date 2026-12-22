@@ -111,6 +111,33 @@
 
                             <!-- Security Tab -->
                             <div class="tab-pane" id="security" role="tabpanel">
+                                @if(auth()->user()->hasAnyRole(['superadmin', 'admin']))
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between">
+                                        <div class="header-title">
+                                            <h4 class="card-title">Two-Step Login (Email Verification)</h4>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <form method="POST" action="{{ route('settings.email_verification.update') }}">
+                                            @csrf
+                                            @method('PUT')
+                                            <input type="hidden" name="email_verification_enabled" value="0">
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" role="switch" id="email_verification_enabled" name="email_verification_enabled" value="1" @checked($settings->email_verification_enabled ?? false)>
+                                                <label class="form-check-label" for="email_verification_enabled">Require users to verify their email before entering the dashboard</label>
+                                            </div>
+                                            <small class="text-muted d-block mt-2">
+                                                Off: users log in with their password and go straight to their dashboard.
+                                                On: users who have not verified their email are asked to click the link sent to them, so mail must be configured.
+                                            </small>
+                                            <br>
+                                            <button type="submit" class="btn btn-primary">Save</button>
+                                        </form>
+                                    </div>
+                                </div>
+                                @endif
+
                                 <div class="card">
                                     <div class="card-header d-flex justify-content-between">
                                         <div class="header-title">

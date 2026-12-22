@@ -51,4 +51,15 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasOne(DoctorProfile::class);
     }
+
+    /**
+     * Send the verification email only while an admin has email verification
+     * turned on in Settings, so registration needs no mail setup by default.
+     */
+    public function sendEmailVerificationNotification()
+    {
+        if (Setting::emailVerificationEnabled()) {
+            parent::sendEmailVerificationNotification();
+        }
+    }
 }
