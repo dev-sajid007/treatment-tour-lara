@@ -201,7 +201,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
     Route::put('/settings/menu-access', [SettingsController::class, 'updateMenuAccess'])->name('settings.menu_access.update');
-    Route::put('/settings/email-verification', [SettingsController::class, 'updateEmailVerification'])->name('settings.email_verification.update');
 
     Route::resource('notes', NoteController::class);
 
