@@ -1,20 +1,15 @@
 <?php
 
+use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-require_once __DIR__.'/support/ReconstructedMigration.php';
-
-return new class extends ReconstructedMigration
+return new class extends Migration
 {
-    /**
-     * Renamed from 2025_01_03_105800 so the table exists before prescriptions.
-     * A database that already ran the old name has the table, so it is skipped,
-     * and rollback only drops a table this migration created.
-     */
+
     public function up(): void
     {
-        $this->createIfMissing('patient_appointments', function (Blueprint $table) {
+        Schema::create('patient_appointments', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('patient_id')->nullable(); // Foreign key for patients
             $table->unsignedBigInteger('doctor_id')->nullable();  // Foreign key for doctors
@@ -35,6 +30,6 @@ return new class extends ReconstructedMigration
 
     public function down(): void
     {
-        $this->dropIfReconstructed('patient_appointments');
+        Schema::dropIfExists('patient_appointments');
     }
 };

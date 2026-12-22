@@ -114,53 +114,8 @@ abstract class ReconstructedMigration extends Migration
             ->exists());
     }
 
-    /**
-     * Turns VARCHAR columns into TEXT. A column that is already TEXT (or anything
-     * other than VARCHAR) is left exactly as it is.
-     *
-     * @param  array<int, string>  $columns
-     */
-    protected function widenToTextIfVarchar(string $table, array $columns): void
-    {
-        if (DB::getDriverName() !== 'mysql') {
-            return;
-        }
-
-        foreach ($columns as $column) {
-            if ($this->columnType($table, $column) === 'varchar') {
-                DB::statement("ALTER TABLE `{$table}` MODIFY `{$column}` TEXT NULL COMMENT '".self::MARKER."'");
-            }
-        }
-    }
-
-    /**
-     * Undoes widenToTextIfVarchar(), for the columns it really changed.
-     *
-     * @param  array<int, string>  $columns
-     */
-    protected function narrowWidenedColumns(string $table, array $columns, int $length): void
-    {
-        if (DB::getDriverName() !== 'mysql') {
-            return;
-        }
-
-        foreach ($columns as $column) {
-            if ($this->hasMarker('columns', 'COLUMN_COMMENT', ['TABLE_NAME' => $table, 'COLUMN_NAME' => $column])) {
-                DB::statement("ALTER TABLE `{$table}` MODIFY `{$column}` VARCHAR({$length}) NULL COMMENT ''");
-            }
-        }
-    }
-
-    private function columnType(string $table, string $column): ?string
-    {
-        return $this->inspect(fn () => DB::table('information_schema.columns')
-            ->where('TABLE_SCHEMA', DB::getDatabaseName())
-            ->where(['TABLE_NAME' => $table, 'COLUMN_NAME' => $column])
-            ->value('DATA_TYPE'));
-    }
-
     /** Run a read-only check for real, even under "migrate --pretend". */
-    private function inspect(Closure $check): mixed
+    private function inspect(Closure $check): bool
     {
         return DB::connection()->withoutPretending($check);
     }

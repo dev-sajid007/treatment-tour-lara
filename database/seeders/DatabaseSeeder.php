@@ -23,7 +23,6 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RoleSeeder::class, // Seed roles first
             UserSeeder::class, // Then seed users
-            InitialDataSeeder::class, // Site data collected from the live site
         ]);
     }
 }
