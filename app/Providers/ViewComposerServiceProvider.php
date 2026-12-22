@@ -23,6 +23,9 @@ class ViewComposerServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if (app()->runningInConsole() && !app()->runningUnitTests()) {
+        return;
+    }
         $categories = Category::where('type', 'medical')->get();
 
 
